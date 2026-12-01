@@ -1,27 +1,253 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Miss</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sriracha&display=swap" rel="stylesheet">
     <style>
-        body{
-            background-image:url(4most.png) ;
-            height: 100vh;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Mali', cursive;
+            min-height: 100vh;
+            background-image: url(4most.png);
             background-size: cover;
             background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ม่านชมพูนุ่มๆ ให้ตัวหนังสืออ่านออกและดูน่ารัก */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,192,203,0.35), rgba(255,228,240,0.45), rgba(255,192,203,0.35));
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            padding: 44px 48px;
+            border-radius: 32px;
+            border: 3px dashed #ff9ec4;
+            box-shadow: 0 12px 40px rgba(255, 105, 160, 0.35);
+            animation: floaty 3.5s ease-in-out infinite;
+            max-width: 90vw;
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .title {
+            font-family: 'Sriracha', cursive;
+            font-size: clamp(1.6rem, 5vw, 3rem);
+            color: #ff5c8a;
+            text-shadow: 2px 2px 0 #fff, 4px 4px 8px rgba(255,105,160,0.4);
+            line-height: 1.5;
+        }
+
+        .hearts {
+            font-size: 1.6rem;
+            margin-top: 14px;
+            letter-spacing: 8px;
+        }
+
+        .hearts span { display: inline-block; animation: beat 1.2s infinite; }
+        .hearts span:nth-child(2) { animation-delay: 0.2s; }
+        .hearts span:nth-child(3) { animation-delay: 0.4s; }
+        .hearts span:nth-child(4) { animation-delay: 0.6s; }
+        .hearts span:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.35); }
+        }
+
+        /* ---------- ปุ่ม ---------- */
+        .buttons {
+            margin-top: 26px;
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Mali', cursive;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 12px 26px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 6px 16px rgba(255, 105, 160, 0.35);
+        }
+
+        .btn:hover { transform: translateY(-3px) scale(1.05); }
+        .btn:active { transform: scale(0.93); }
+
+        .btn-love {
+            background: linear-gradient(135deg, #ff9ec4, #ff5c8a);
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(200, 40, 100, 0.4);
+        }
+
+        .btn-naughty {
+            background: linear-gradient(135deg, #c9b6ff, #9d7bff);
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(110, 60, 200, 0.4);
+        }
+
+        /* ---------- popup ตอนกดปุ่ม ---------- */
+        .reply {
+            margin-top: 20px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            min-height: 1.6em;
+            color: #ff5c8a;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .reply.show { opacity: 1; animation: pop 0.4s ease; }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); }
+            60% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* ---------- หัวใจลอย ---------- */
+        .float-heart {
+            position: fixed;
+            bottom: -60px;
+            z-index: 1;
+            font-size: 28px;
+            animation: rise linear infinite;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        @keyframes rise {
+            0%   { transform: translateY(0) rotate(0deg); opacity: 0.85; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ---------- ประกายระยิบ ---------- */
+        .sparkle {
+            position: fixed;
+            z-index: 1;
+            color: #fff;
+            text-shadow: 0 0 8px #ffb6d5, 0 0 16px #ff8fc0;
+            animation: twinkle 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.7); }
+            50% { opacity: 1; transform: scale(1.2); }
         }
     </style>
 </head>
 <body>
-    <h1>
-    
-    <p style="text-align: center;">
-    
-        ❤️คิดถึง Fourmost คั๊บบ❤️
-            
-    </p>
-        
-    </h1>
+    <div class="card">
+        <h1 class="title">
+            ❤️ฝันดีน้าคั๊บบอ้วน❤️
+        </h1>
+        <div class="hearts">
+            <span>💗</span><span>💖</span><span>💕</span><span>💗</span><span>💖</span>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-love" onclick="pressLove()">💭 คิดถึงเหมือนกัน</button>
+            <button class="btn btn-naughty" onclick="pressNaughty()">😝 ควยย</button>
+        </div>
+
+        <p class="reply" id="reply"></p>
+    </div>
+
+    <script>
+        const reply = document.getElementById("reply");
+
+        function showReply(text) {
+            reply.textContent = text;
+            reply.classList.remove("show");
+            void reply.offsetWidth; // restart animation
+            reply.classList.add("show");
+            burstHearts();
+        }
+
+        function pressLove() {
+            const lines = [
+                "💗 อ้าว... งั้นเราคิดถึงกันสองเท่าแล้วนะ 💗",
+                "💖 คิดถึงเหมือนกันอีกแล้ว ใจมันเต้นแรง 💖",
+                "💕 งั้นคืนนี้ฝันถึงกันนะคับ 💕"
+            ];
+            showReply(lines[Math.floor(Math.random() * lines.length)]);
+        }
+
+        function pressNaughty() {
+            const lines = [
+                "🙃 เอ๊ะ! คุยกันแบบนี้เลยเหรอ 🙃",
+                "😇 ปากร้ายแต่ใจดีรึเปล่าเนี่ย 😇",
+                "😈 โอเคๆ เดี๋ยวจำไว้นะ... จำยาวๆ 😈"
+            ];
+            showReply(lines[Math.floor(Math.random() * lines.length)]);
+        }
+
+        // ระเบิดหัวใจตรงกลางจอตอนกดปุ่ม
+        function burstHearts() {
+            const emojis = ["💗", "💖", "💕", "🩷", "🎀", "🌸"];
+            for (let i = 0; i < 14; i++) {
+                const h = document.createElement("div");
+                h.className = "float-heart";
+                h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                h.style.left = (30 + Math.random() * 40) + "vw";
+                h.style.fontSize = (18 + Math.random() * 26) + "px";
+                h.style.animationDuration = (3 + Math.random() * 3) + "s";
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 6000);
+            }
+        }
+
+        // หัวใจลอยปกติ
+        const heartEmojis = ["💗", "💖", "🩷", "💕", "🎀", "🌸"];
+        for (let i = 0; i < 18; i++) {
+            const h = document.createElement("div");
+            h.className = "float-heart";
+            h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = (18 + Math.random() * 30) + "px";
+            h.style.animationDuration = (6 + Math.random() * 8) + "s";
+            h.style.animationDelay = (Math.random() * 10) + "s";
+            document.body.appendChild(h);
+        }
+
+        // ประกายะระยิบ
+        for (let i = 0; i < 20; i++) {
+            const s = document.createElement("div");
+            s.className = "sparkle";
+            s.textContent = "✦";
+            s.style.left = Math.random() * 100 + "vw";
+            s.style.top = Math.random() * 100 + "vh";
+            s.style.fontSize = (12 + Math.random() * 18) + "px";
+            s.style.animationDelay = (Math.random() * 2) + "s";
+            document.body.appendChild(s);
+        }
+    </script>
 </body>
 </html>
